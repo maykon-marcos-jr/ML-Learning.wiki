@@ -5,6 +5,7 @@ aliases:
   - LLM
   - Modelos de Linguagem
   - Transformers
+
 tags:
   - NLP
 ---

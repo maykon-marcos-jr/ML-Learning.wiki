@@ -4,6 +4,7 @@ aliases:
   - CV
   - Reconhecimento de Padrões
   - Visão Computacional
+
 tags:
   - Fundamental-Concepts
 ---

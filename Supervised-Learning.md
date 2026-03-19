@@ -2,6 +2,7 @@
 aliases:
   - Aprendizado Supervisionado
   - Supervised Learning
+
 tags:
   -
 ---

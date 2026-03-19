@@ -1,6 +1,7 @@
 ---
 aliases:
   - Retropropagação
+
 tags:
   - Math
 ---

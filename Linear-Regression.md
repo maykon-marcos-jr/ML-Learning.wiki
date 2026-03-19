@@ -4,6 +4,7 @@ aliases:
   - Regressão Linear
   - Regressão
   - Regression
+
 tags:
   - Math
 ---
