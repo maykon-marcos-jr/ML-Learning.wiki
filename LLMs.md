@@ -13,16 +13,16 @@ tags:
 [Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lecture 1: Overview and Tokenization](https://www.youtube.com/watch?v=SQ3fZ1sAqXI&list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_)
 
 # Modelos de Linguagem
-
+---
 Usam sistemas estatísticos para prever a próxima palavra de um texto
     - Atribui uma probabilidade a cada palavra
-    - Pré-treinado usando bilhões de textos sem a última palavra, tentando prever ela e recebendo feedback via [[Backpropagation]]
+    - Pré-treinado usando bilhões de textos sem a última palavra, tentando prever ela e recebendo feedback via [Backpropagation](Backpropagation.md)
 - Geram textos quando recebem conversas de um usuário com um chatbot, e devem prever a próxima coisa que o chatbot vai dizer, iterativamente
     - Ou seja, preveem a próxima palavra, depois recebem o text original mais a palavra prevista para preverem a próxima, e assim por diante
 - Eles também são treinados com RLFH (Reinforcement Learning with Human Feedback)
     - Com trabalhadores sinalizando respostas problemáticas para permitir a ele dar expostas preferidas pelos usuários
 ## Embeddings
-
+---
 Associam à cada token um [[Algebra Linear|vetor]] numérico
 - com as coordenadas espaciais da palavra em um plano Hiper-Dimensional (12288 dimensões no GPT-3) com todas as palavras possíveis (50.257 no GPT-3)
     - Porque o processo de treinamento só funciona com valores contínuos
@@ -36,7 +36,7 @@ Associam à cada token um [[Algebra Linear|vetor]] numérico
         - Positivo se apontam em direções semelhantes, 0 se perpendiculares e negativos caso se contraponham
     - Usado para identificar proximidade ou correlações entre palavras
 ## Transformers
-
+---
 Primeiro palavras são divididas em Tokens usando embeddings
 - Não leem as palavras 1 de cada vez, mas o texto todo em paralelo
 - Paraleliza todas as operações
@@ -44,7 +44,7 @@ Primeiro palavras são divididas em Tokens usando embeddings
     - Isso aumenta muito a velocidade de treinamento
 
 ### Atenção:
-
+---
 Interações entre vetores de palavras próximas e distantes
 - De forma que um contexto seja atribuído
     - Ex: se estava falando de máquinas, a palavra mais provável após 'modelo' é IA, mas se forem pessoas, é 'fashion'
@@ -55,7 +55,7 @@ Interações entre vetores de palavras próximas e distantes
     - alterando a posição deles de forma a codificar o contexto
 
 ### Tipos de Matrizes
-
+---
 #### Embedding E
 - Tokens e posições deles no texto
 - Não necessariamente por palavra, mas também pedaços de palavras e combinações comuns de letras
@@ -100,7 +100,7 @@ $$
 
 - ---
 ### Multi-attention
-
+---
 Isso tudo acima é para 1 head self-attention
 - Multi-attention é o comum
     - Nele, cada head mapeia 1 tipo de influência que o contexto pode ter sobre as palavras
@@ -110,7 +110,7 @@ Isso tudo acima é para 1 head self-attention
     - Usa o mesmo esquema de KxQ, mas agora em tipos diferentes de dados
 
 ## Rede Neural Feedforward (Multilayer Perceptron):
-
+---
 2º tipo de operação para permitir ao modelo armazenar mais padrões
 - Recebe o mapeamento de contexto para então fazer a previsão
 
@@ -119,7 +119,7 @@ Existem múltiplas camadas de Blocos Attention e Feedforward
 - Elas vão incrementalmente computando as nuances de contexto
 
 ### Unembedding
-
+---
 Matriz que mapeia um vetor de contexto para as palavras possíveis
 - Para todos os vetores de contexto
     - Fazendo previsões simultâneas do que viria depois dele

@@ -8,7 +8,7 @@ tags:
 [Neural Networks - 3Blue1Brown](https://www.3blue1brown.com/topics/neural-networks)
 
 Para cada exemplo de treino, ou batches (Estocástico)
-- Compute o [[Gradient-Descent|Gradiente]] do dataset de treino de cada camada:
+- Compute o [Gradiente](Gradient-Descent.md) do dataset de treino de cada camada:
     - Compute o quanto ela precisaria mudar (ativar +-)
     - Avalie como alterar o valor mínimo (bias) constante
     - Avalie os pesos que levaram ao valor de ativação dela
