@@ -27,5 +27,7 @@
   "showInlineTitle": false,
   "vimMode": false,
   "focusNewTab": false,
-  "useMarkdownLinks": false
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "readableLineLength": true
 }

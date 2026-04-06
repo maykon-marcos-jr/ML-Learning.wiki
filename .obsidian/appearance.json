@@ -4,7 +4,7 @@
   "interfaceFontFamily": "Liberation Mono,UbuntuMono Nerd Font Propo",
   "textFontFamily": "UbuntuMono Nerd Font,Liberation Mono",
   "monospaceFontFamily": "UbuntuMono Nerd Font Mono,DejaVu Sans Mono",
-  "accentColor": "#00ff00",
+  "accentColor": "#ff0000",
   "enabledCssSnippets": [
     "main"
   ],
