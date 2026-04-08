@@ -133,26 +133,105 @@ Usa algoritmos específicos para cada transformação,
 ---
 inclui a vizinhança de pixels para detectar bordas
 * Operações Baseadas em:
-    1. Convoluções
-        1. Genéricas
-        2. Morfologia Matemática
-        3. Operações de Detecção de Bordas
-            1. Simples
-                1. Roberts
-                2. Sobel
-                3. Robinson
-            2. Avançadas
-                1. Canny
-            3. Estruturas Salientes
-                1. Sha'aSuha
-    2. Regiões
-        1. Crescimento de Regiões Simples
-            1. Crescimento de Regiões com Medidas Simples
-            2. Split & Merge
-        2. Funcional de Mumford & Sha 
-        3. Método Divisor de Águas (Watershed)
-
-⁠## Domínio da Frequência
+1. [[Convolution|Convoluções]]
+    1. Genéricas
+        - A operação é meramente multiplicar cada pixel na imagem pelo pixel equivalente no filtro, com cada passada de filtro somando seus resultados em 1 pixel de saída equivalente
+        1. Detecção de Pontos Salientes
+            2. Saliente é o ponto que difere muito de seus vizinhos
+            3. usa-se um filtro de valor central maior que o entorno, o que o leva a aumentar valores discrepantes na matriz resultante 
+            4. Pode ser usada no aumento de contraste
+        2. Convolução Genérica
+            2. Usa sempre matrizes de convolução de dimensões ímpares
+            3. Pixel de Aplicação R: O pixel equivalente ao resultado da passada no filtro, e é sempre sob o elemento central do filtro
+    2. Morfologia Matemática
+        - Concentra-se na estrutura geométrica das imagens
+            - Extrai informações de uma imagem cuja geometria é desconhecida aplicando convolução
+            - A forma da matriz resultante terá impacto sobre o resultado
+        - Aplicável em realce, filtro, segmentação, esqueletonização, ...
+        - A definição da imagem é feita por um vetor bidimensional de coordenadas (x, y)
+        1. Morfologia Binária
+            1. Dilatação
+                1. Expande uma imagem A com o Kernel B.
+                2. $A \oplus B = (c | c = a + b; a \in A, b \in B)$.
+                    1. $A \oplus B = B \oplus A$.
+                    2. $(A \oplus B) \oplus C= A \oplus (B \oplus C)$.
+                3. O kernel é sempre quadrado e seu _Hot Spot_ é sempre no centro
+                    1. Ex: se o objetivo é dilatar uma linha, usa-se uma matriz quadrada com 1's na linha central e 0 no resto.
+                4. Operação:
+                    1. Se o pixel da imagem que corresponde ao elemento central for $\neq$ 0, copie todos os valores $\neq$ 0 do filtro para a matriz resultante
+            2. Erosão
+                1. Encolhe uma imagem A com o kernel B
+                2. $A \ominus B = (x | x + b \in A, \forall b \in B)$.
+                    1. Conjunto de translações de B que o posicionam sobre os conjuntos de pixels válidos em A
+                3. Operação:
+                    1. Se nenhum pixel da imagem que esteja sob os valores não nulos do filtro for 0, o pixel na posição R na imagem resultante será branco.
+            3. Bound Externo
+                1. $Bound_{_{EXT}}(A) = (A \oplus E) - A$.
+                2. Encontra todos os pixels delimitando um objeto pelo lado de fora
+            4. Bound Interno
+                1. $Bound_{_{INT}}(A) = \{A - (A \theta E) \}$.
+                2. Encontra o contorno interno dos objetos
+            5. Gradiente Morfológico
+                1. Mais uma forma de encontrar bordas, composta de Dilatação, Erosão e Subtração, em uma imagem A com kernel B.
+                2. $X = (A \oplus B) - (A \theta B)$.
+            6. Abertura (Opening)
+                1. Suaviza o contorno de uma imagem A com kernel B
+                    1. Quebra estreitos e elimina proeminências finas
+                    2. Também pode remover ruídos e expandir espaços entre objetos.
+                2. $A_{O} B = (A \theta B) \oplus B$.
+                3. $A _O B _O B = A _O B$.
+            7. Fechamento (Closing)
+                1. Funde pequenas quebras, alarga golfos, preenche vazios
+                    1. também removem pixels brancos com ruídos
+                2. $A * B = (A \oplus B) \theta B$.
+                3. $A*B*B = A*B$
+                4. $¬{(A _O B)} = ¬A * B$.
+        2. Morfologia não-binária
+            - Pode-se usar as ideias da morfologia binária, mas operações lógicas são simuladas por conversões aritméticas (uniões viram máximos e intersecções viram mínimos, ...)
+            1. Erosão de Tons de Cinza
+                1. Mínimo da diferençar entre os elementos do kernel B e os pixels da imagem A em um instante
+                2. $(A \theta B) = min \{A(i, j) - B(x, y) | (i, j) \in A, (x, y) \in B\}$.
+                3. Algoritmo:
+                    1. Posiciona-se a origem/pixel de aplicação do filtro sobre o 1º pixel da imagem que sofrerá erosão.
+                    2. Obtém-se a diferença entre cada pixel do kernel e o correspondente na imagem.
+                    3. Atribui ao pixel correspondente na imagem de saída o valor da menor entre as diferenças encontrada.
+                    4. Repete-se os passos para todos os pixels da imagem.
+            2. Erosão a Cores
+                1. Realça o que é escuro
+            3. Dilatação em Tons de Cinza
+                1. Máximo da soma dos elementos do kernel B e os pixels da imagem A sob o kernel em um dado instante
+                2. $(A  \oplus B) max \{ A(i, j) B(x, y) \quad | \quad (i, j) \in A, (x, y) \in B \}$.
+                3. Algoritmo:
+                    1. Posiciona-se a origem do kernel sobre o 1º pixel da imagem a ser dilatada
+                    2. Obtém-se a soma de cada pixel no kernel e seu correspondente na imagem
+                    3. Atribui ao pixel correspondente na imagem de saída o valor máximo entre as somas encontradas
+                    4. Repete-se o processo para todos os pixels da imagem.
+            4. Dilatação a Cores
+                1. Acaba realçando luzes
+            5. Fechamento (closing) em Tons de Cinza
+                1. $f * _g(G) = (f \oplus _g G) \theta _g G$.
+                2. $f * _g (G) = min _{(a \in g)} (max _{(b \in g)} f(x+a+b))$.
+                    1. Só para filtro constante
+            6. Abertura (opening) em Tons de Cinza
+                1. $f * _g(G) = (f \theta _g G) \oplus _g G$.
+                2. $f * _g (G) = max _{(a \in g)} (min _{(b \in g)} f(x-a+b))$.
+                    1. Só para filtro constante
+    3. Operações de Detecção de Bordas
+        1. Simples
+            1. Roberts
+            2. Sobel
+            3. Robinson
+        2. Avançadas
+            1. Canny
+        3. Estruturas Salientes
+            1. Sha'aSuha
+2. Regiões
+    1. Crescimento de Regiões Simples
+        1. Crescimento de Regiões com Medidas Simples
+        2. Split & Merge
+    2. Funcional de Mumford & Sha 
+    3. Método Divisor de Águas (Watershed)
+## Domínio da Frequência
 ---
 O padrão de variação de variação de valor dos pixels em vários sentidos
 * necessária para identificar texturas mesmo com transição gradual de cor
