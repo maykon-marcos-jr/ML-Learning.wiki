@@ -13,13 +13,13 @@ tags:
 ---
 Transformam qualquer valor de $[-\infty, +\infty]$ em um intervalo menor
 - A mais comum para a Classificação Binária é a sigmoide:
-    - $\huge S(x) = \frac{1}{1 + e^{-x}}$;
+    - $\huge S(x) = \dfrac{1}{1 + e^{-x}}$;
         - faz qualquer valor ficar entre 0 e 1
     - O nome Regressão  Logística vem do fato da função sigmoide ser chamada função logística e que o efeito de fazer qualquer valor mais adequado à classificação é obtido ao aplicá-la na sigmoide
     - Pode-se considerar, para um problema de classificação binária simples, que $S_\theta(x)$ menor que 0.5 representa o 0 (negativo) e maior representa a hipótese verdadeira
 - O valor de saída da sigmoide é chamado de grau de confiança do modelo, já que é a probabilidade estimada para o modelo ser da classe indicada
 
-$\huge S'(x) = \frac{e^{-x}}{(1 + e^{-x})^2} = \frac{1}{1 + e^{-x}} * (1 - \frac{1}{1 + e^{-x}})$
+$\huge S'(x) = \dfrac{e^{-x}}{(1 + e^{-x})^2} = \dfrac{1}{1 + e^{-x}} * (1 - \dfrac{1}{1 + e^{-x}})$
 - $\huge S'(x) = S(x) * (1 - S(X)$.
 ## Classificação Multinomial
 ---
@@ -42,7 +42,7 @@ O calculo do erro é diferente da [Regressão](Regression.md)
 - O erro medido é o quão próximo da probabilidade máxima da categoria a predição estava
     - Se a resposta era 1, quanto mais próximo de 100% menor o erro, mas se era 0, então quanto mais próximo de 0 melhor
 A função mais comum para Classificação Binária é a Entropia Cruzada Binária:
-- $\large Erro(i) = - [y_i*ln(S(S_\theta(x_i))) + (1 - y_i)*ln(1 - S(S_\theta(x_i)))]$.
+$$\huge Erro(i) = - [y_i*ln(S(S_\theta(x_i))) + (1 - y_i)*ln(1 - S(S_\theta(x_i)))]$$.
     - $\huge S(x) = \frac{1}{1 + e^{-x}}$.
     - $\huge S_\theta(x) = \theta_0 * x_0 + ... \theta_N * x_N$.
 - Como $y_i$ só será 0 ou 1, apenas um dos termos acrescentará ao erro:
@@ -60,7 +60,7 @@ A função mais comum para Classificação Binária é a Entropia Cruzada Binár
 ---
 - 1{.} é a "função indicadora", em que 1{Verdade} = 1 e 1{Falso} = 0
     - Equivale a 
-$$\huge Erro(\Theta) = -[\sum\limits_{i=1}^m \sum\limits_{k=1}^K 1\{y^{(i)} = k\} \ln (\frac{exp(\theta^{(k)T}x^{(i)})}{\sum\limits_{j=1}^K exp(\theta^{(j)T}x^{(i)})})]$$
+$$\huge Erro(\Theta) = -[\sum\limits_{i=1}^m \sum\limits_{k=1}^K 1\{y^{(i)} = k\} \ln (\dfrac{exp(\theta^{(k)T}x^{(i)})}{\sum\limits_{j=1}^K exp(\theta^{(j)T}x^{(i)})})]$$
 - Somar, para cada feature, para cada possível categoria na saída, a "confiança" (probabilidade de ser k, resultado da Regressão) normalizada da probabilidade
 # Interpretação Probabilística
 ---
@@ -78,7 +78,7 @@ Usando a [Interpretação Probabilística da Regressão](Probabilistic-Regressio
 - $\huge l(\theta) = ln(L(\theta)) = \sum\limits_{i=1}^N{[ln(S_\theta(x_{i})^{y_{i}}) + ln ((1 - S_\theta(x_{i}))^{1 - y_{i}})]}$.
 - $\huge l(\theta) = ln(L(\theta)) = \sum\limits_{i=1}^N{[y_{i}*ln(S_\theta(x_{i})) + (1 - y_{i})*ln (1 - S_\theta(x_{i}))]}$.
 ---
-- $\huge \frac{\partial}{\partial \theta_j} l(theta) = \frac{\partial}{\partial \theta_j} \sum\limits_{i=1}^N {(y_i*ln(S_\theta(x_i)) - (1 - y_i)*ln(1 - S_\theta(x_i)))  )}$.
+- $\huge \frac{\partial}{\partial \theta_j} l(\theta) = \frac{\partial}{\partial \theta_j} \sum\limits_{i=1}^N {(y_i*ln(S_\theta(x_i)) - (1 - y_i)*ln(1 - S_\theta(x_i)))  )}$.
     - $\huge \frac{\partial}{\partial x} ln (x) = \frac{1}{x}$.
 - $\huge \frac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {(\frac{y_i}{S_\theta(x_i)} - \frac{(1 - y_i)}{1 - S_\theta(x_i)}  )} \frac{\partial}{\partial \theta_j} S_\theta(x)$.
 - $\huge \frac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {(\frac{y_i(1 - S_\theta(x_i)) - (1 - y_i)S_\theta(x)}{S_\theta(x_i)*(1 - S_\theta(x))})} S_\theta(x)(1 - S_\theta(x)) \frac{\partial}{\partial \theta_j} \theta^T x$.
