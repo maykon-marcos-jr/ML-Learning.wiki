@@ -20,7 +20,7 @@ Para isso, os coeficientes $\theta$ são re-computados localmente para múltiplo
 $$\huge Erro_{(LWR)}(\theta; x0) = \displaystyle\sum_{i=0}^N{(W_{(i;\ x0)}*(y_{(i)} - \theta^T*x_{(i)})^2)}$$
 
 Uma escolha padrão para a função de pesos é
--- $\huge W_{(i)} = exp{(- \dfrac{||x_{(i)} - x0||^2}{2 \tau^2})}$.
+- $\huge W_{(i)} = exp{(- \dfrac{||x_{(i)} - x0||^2}{2 \tau^2})}$.
     - $\huge x_{(i)}$ é a entrada sendo usada para treino
     - $\huge x0$ é o "centro de massa" que curvará a reta, e a entrada testada
     - $\huge ||x_{(i)} - x0||^2 = \sum\limits_{j=1}^m{(x_{i(j)} - x0_{(j)})^2}$.

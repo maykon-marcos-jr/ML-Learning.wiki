@@ -20,7 +20,7 @@ Transformam qualquer valor de $[-\infty, +\infty]$ em um intervalo menor
 - O valor de saída da sigmoide é chamado de grau de confiança do modelo, já que é a probabilidade estimada para o modelo ser da classe indicada
 
 $\huge S'(x) = \dfrac{e^{-x}}{(1 + e^{-x})^2} = \dfrac{1}{1 + e^{-x}} * (1 - \dfrac{1}{1 + e^{-x}})$
-- $\huge S'(x) = S(x) * (1 - S(X)$.
+- $\huge S'(x) = S(x) * (1 - S(x))$.
 ## Classificação Multinomial
 ---
 É criado um valor de saída para cada categoria
@@ -32,7 +32,7 @@ $\huge S'(x) = \dfrac{e^{-x}}{(1 + e^{-x})^2} = \dfrac{1}{1 + e^{-x}} * (1 - \df
 - Convenciona-se a indexar as saídas começando em 1 ao invés de 0
 - Usa-se a função soft-max ao invés da sigmoide
  $$
-\huge SoftMax(\theta(x)) = \huge \frac{1}{\sum\limits_{i=1}^K e^{\theta_{(i)}^T * x}} \begin{bmatrix} e^{\theta_1^T \ x} \cr e^{\theta_2^T \ x} \cr ... \cr e^{\theta_K^T \ x} \end{bmatrix}
+\huge SoftMax(\theta(x)) = \huge \dfrac{1}{\sum\limits_{i=1}^K e^{\theta_{(i)}^T * x}} \begin{bmatrix} e^{\theta_1^T \ x} \cr e^{\theta_2^T \ x} \cr ... \cr e^{\theta_K^T \ x} \end{bmatrix}
 $$
 - O denominador normaliza a distribuição, garantindo que a soma do vetor seja 1
 - O vetor resultante é a probabilidade da resposta de y ser cada uma das categorias
@@ -42,21 +42,21 @@ O calculo do erro é diferente da [Regressão](Regression.md)
 - O erro medido é o quão próximo da probabilidade máxima da categoria a predição estava
     - Se a resposta era 1, quanto mais próximo de 100% menor o erro, mas se era 0, então quanto mais próximo de 0 melhor
 A função mais comum para Classificação Binária é a Entropia Cruzada Binária:
-$$\huge Erro(i) = - [y_i*ln(S(S_\theta(x_i))) + (1 - y_i)*ln(1 - S(S_\theta(x_i)))]$$.
-    - $\huge S(x) = \frac{1}{1 + e^{-x}}$.
-    - $\huge S_\theta(x) = \theta_0 * x_0 + ... \theta_N * x_N$.
+$$\huge Erro(i) = - [y_i*ln(S(h_\theta(x_i))) + (1 - y_i)*ln(1 - S(h_\theta(x_i)))]$$.
+    - $\huge S(x) = \dfrac{1}{1 + e^{-x}}$.
+    - $\huge h_\theta(x) = \theta_0 * x_0 + ... + \theta_N * x_N$.
 - Como $y_i$ só será 0 ou 1, apenas um dos termos acrescentará ao erro:
     - E, já que a sigmoide é sempre entre 1 e 0, o logaritmo natural sempre será negativo, por isso ambos os termos são multiplicados por -1
     - Se $y_i$ = 1:
         - $(1 - y_i)$ e o segundo termo serão 0, e o 1º termo será 1
-        - Quanto maior for $S_\theta(x)$, mais próximo de 1 será $S(S_\theta(x))$,
+        - Quanto maior for $h_\theta(x)$, mais próximo de 1 será $S(h_\theta(x))$,
         - e mais próximo de zero será o logaritmo natural da sigmoide
         - E menor o erro
     - Se $y_i$ = 0:
         - $y_i$ será 0, sobrando só o 2º termo, que será 1
-        - Quanto menor for $S_\theta(x)$, mais próximo de 0 será $S(S_\theta(x))$, especialmente para valores negativos
+        - Quanto menor for $h_\theta(x)$, mais próximo de 0 será $S(h_\theta(x))$, especialmente para valores negativos
         - e o logaritmo natural vai aproximar-se de $-\infty$, aumentando o erro.
-## Para a Classificação Multinomial, 
+## Para a Classificação Multinomial
 ---
 - 1{.} é a "função indicadora", em que 1{Verdade} = 1 e 1{Falso} = 0
     - Equivale a 
@@ -66,24 +66,24 @@ $$\huge Erro(\Theta) = -[\sum\limits_{i=1}^m \sum\limits_{k=1}^K 1\{y^{(i)} = k\
 ---
 Usando a [Interpretação Probabilística da Regressão](Probabilistic-Regression.md),
 - y(i) será sempre igual 0 ou igual a 1, já que é categórico 
-    - $\huge p(y=1 | x ; \theta) = S_\theta(x)$.
+    - $\huge p(y=1 | x ; \theta) = S_\theta(x) = Sig(h_\theta(x))$.
         - Quanto maior x, mais próximo de y=1
     - $\huge p(y=0 | x ; \theta) = 1 - S_\theta(x)$.
         - Quanto menor x, mais próximo de y=0
 ---
 - $\huge L(\theta) = p(\ \vec{y} \ | X; \ \theta)$.
-- $\huge L(\theta) = \prod\limits_{i=1}^N{(p(y_{(i)} | x_{(i)} ; \theta))}$.
+- $\huge L(\theta) = \prod\limits_{i=1}^N{(p(y_{(i)} | x_{(i)} ; \theta))}$.w
 - $\huge L(\theta) = \prod\limits_{i=1}^N{(S_\theta(x_{i}))^{y_{i}} \cdot (1 - S_\theta(x_{i}))^{1 - y_{i}})}$.
 ---
 - $\huge l(\theta) = ln(L(\theta)) = \sum\limits_{i=1}^N{[ln(S_\theta(x_{i})^{y_{i}}) + ln ((1 - S_\theta(x_{i}))^{1 - y_{i}})]}$.
 - $\huge l(\theta) = ln(L(\theta)) = \sum\limits_{i=1}^N{[y_{i}*ln(S_\theta(x_{i})) + (1 - y_{i})*ln (1 - S_\theta(x_{i}))]}$.
 ---
-- $\huge \frac{\partial}{\partial \theta_j} l(\theta) = \frac{\partial}{\partial \theta_j} \sum\limits_{i=1}^N {(y_i*ln(S_\theta(x_i)) - (1 - y_i)*ln(1 - S_\theta(x_i)))  )}$.
-    - $\huge \frac{\partial}{\partial x} ln (x) = \frac{1}{x}$.
-- $\huge \frac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {(\frac{y_i}{S_\theta(x_i)} - \frac{(1 - y_i)}{1 - S_\theta(x_i)}  )} \frac{\partial}{\partial \theta_j} S_\theta(x)$.
-- $\huge \frac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {(\frac{y_i(1 - S_\theta(x_i)) - (1 - y_i)S_\theta(x)}{S_\theta(x_i)*(1 - S_\theta(x))})} S_\theta(x)(1 - S_\theta(x)) \frac{\partial}{\partial \theta_j} \theta^T x$.
-- $\huge \frac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {({y_i(1 - S_\theta(x_i)) - (1 - y_i)S_\theta(x)})} x_j$.
-- $\huge \frac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {({y_i - y_i*S_\theta(x_i) - S_\theta(x) + y_i*S_\theta(x)})} x_j$.
-- $\huge \frac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {({y_i - S_\theta(x) })} x_j$.
-Diferente da [Regressão](Regression.md), o objetivo é maximizar a saída certa, já que isso aumenta o grau de confiança do modelo na predição certa
-- $\huge \theta_j = \theta_j + \alpha*(y_i - S_\theta(x_i))x_j^{(i)}$.
+- $\huge \dfrac{\partial}{\partial \theta_j} l(\theta) = \dfrac{\partial}{\partial \theta_j} \sum\limits_{i=1}^N {(y_i*ln(S_\theta(x_i)) - (1 - y_i)*ln(1 - S_\theta(x_i)))  )}$.
+    - $\huge \dfrac{\partial}{\partial x} ln (x) = \dfrac{1}{x}$.
+- $\huge \dfrac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {(\dfrac{y_i}{S_\theta(x_i)} - \dfrac{(1 - y_i)}{1 - S_\theta(x_i)}  )} \dfrac{\partial}{\partial \theta_j} S_\theta(x)$.
+- $\huge \dfrac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {(\dfrac{y_i(1 - S_\theta(x_i)) - (1 - y_i)S_\theta(x)}{S_\theta(x_i)*(1 - S_\theta(x))})} S_\theta(x)(1 - S_\theta(x)) \dfrac{\partial}{\partial \theta_j} \theta^T x$.
+- $\huge \dfrac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {({y_i(1 - S_\theta(x_i)) - (1 - y_i)S_\theta(x)})} x_j$.
+- $\huge \dfrac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {({y_i - y_i*S_\theta(x_i) - S_\theta(x) + y_i*S_\theta(x)})} x_j$.
+- $\huge \dfrac{\partial}{\partial \theta_j} l(\theta) = \sum\limits_{i=1}^N {({y_i - S_\theta(x) })} x_j$.
+---
+- $\huge \theta_j = \theta_j - \dfrac{\alpha}{m}*(\vec{y} - S_\theta(X))X_j$.

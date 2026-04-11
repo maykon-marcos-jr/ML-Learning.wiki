@@ -21,7 +21,7 @@ Exige o cálculo da taxa de variação da função de custo $J(\theta)$ em rela�
 - Ou seja, a derivada parcial de $J(\theta)$ em relação a $\theta$.
 - Para J = Mean Squared Error:
     - $\huge J(\theta) = \frac{1}{2m} \sum\limits_{i=1}^m {( \theta*x^{(i)} - y^{(i)} )^2}$.
-        - m = tamanho do lote (pode ser 1 até o tamanho do conjunto)
+        - m = tamanho do lote (pode ser de 1 até o tamanho do conjunto)
     - $\huge J'(\theta_j) = \frac{1}{m} * \sum\limits_{i = 1}^m \left (\theta*x^{(i)} - y^{(i)} \right) x_j^{(i)}$.
         - A derivada parcial é sempre em relação a 1 variável, então cada $\theta_j$, $0 \leq j \leq N$, tem seu próprio valor de derivada parcial dependendo de $x_j$.
     - O gradiente para cada peso é calculado a partir da derivada parcial da função do custo naquela variável e peso
