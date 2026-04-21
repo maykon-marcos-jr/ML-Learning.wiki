@@ -2,16 +2,13 @@
 aliases:
   - Embedding
   - Feedforward
-  - LLM
+  - LLMs
   - Modelos de Linguagem
-  - Transformers
 
 tags:
   - NLP
 ---
-
 [Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lecture 1: Overview and Tokenization](https://www.youtube.com/watch?v=SQ3fZ1sAqXI&list=PLoROMvodv4rOY23Y0BoGoBGgQ1zmU_MT_)
-
 # Modelos de Linguagem
 ---
 Usam sistemas estatísticos para prever a próxima palavra de um texto
@@ -35,7 +32,7 @@ Associam à cada token um [[Algebra Linear|vetor]] numérico
         - Multiplicar cada valor pelo equivalente e somar tudo
         - Positivo se apontam em direções semelhantes, 0 se perpendiculares e negativos caso se contraponham
     - Usado para identificar proximidade ou correlações entre palavras
-## Transformers
+## [Transformers](Transformers.md) em LLMs
 ---
 Primeiro palavras são divididas em Tokens usando embeddings
 - Não leem as palavras 1 de cada vez, mas o texto todo em paralelo

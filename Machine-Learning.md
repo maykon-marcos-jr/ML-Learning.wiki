@@ -116,3 +116,18 @@ Sobreajuste (overfitting):
 
 # [Reinforcement-Learning](Reinforcement-Learning.md)
 ---
+
+# Transfer Learning
+---
+Reaproveita pesos aprendidos por outra rede neural, adaptando-os a um caso diferente. Usada muito mais em deep learning do que qualquer outra coisa.
+
+Níveis de Transferência:
+1. ___Transfer Learning___ normal:
+    1. Adapta apenas as últimas camadas (e/ou a 1ª, criando uma adaptação para dados diferentes) a um novo conjunto de dados, inclusive com número de classes diferente do original
+    2. Não altera o mapeamento interno de características
+        1. "Congela" as camadas intermediárias
+    3. Treinamento rápido
+2. ___Fine Tuning___:
+    1. Adapta toda a rede a um novo conjunto de dados
+    2. Ajusta o mapeamento interno de características, normalmente tornando-o mais especializado
+    3. Mais lento, taxa de aprendizado menor e decrescente
