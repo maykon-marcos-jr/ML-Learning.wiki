@@ -29,5 +29,11 @@
   "focusNewTab": false,
   "useMarkdownLinks": true,
   "newLinkFormat": "relative",
-  "readableLineLength": true
+  "readableLineLength": true,
+  "pdfExportSettings": {
+    "pageSize": "A4",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  }
 }

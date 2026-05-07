@@ -56,11 +56,11 @@ Devido a sua aleatoriedade, esse algoritmo é menos regular do que o GD em Lote
 - Dessa forma, os valores obtidos serão bons, mas não ótimos.
 # Regularização
 ---
-Lida com over-fitting adicionando um **Termo de Regularização** à função de custo
+Lida com [over-fitting](Bias-Variance-Trade-Off.md) adicionando um **Termo de Regularização** à função de custo
 - Ela penaliza pesos grandes, priorizando equilíbrios com pesos menores
     - Ou seja, favorece a solução mais simples
 - Busca compensar a dificuldade em generalizar a partir dos dados sem reduzir o modelo, o que é útil para relações complexas
-- Normalmente usada para criar modelos econômicos mesmo com muitos features (muitos features na verdade aumentam a proporção a overfitting)
+- Normalmente usada para criar modelos econômicos mesmo com muitos features (muitos features na verdade aumentam a proporção a [overfitting](Bias-Variance-Trade-Off.md))
 ## Regularização L1 (Lasso Regression / Tikhonov)
 ---
 Adiciona um termo composto pelo somatório dos módulos dos pesos à função de custo

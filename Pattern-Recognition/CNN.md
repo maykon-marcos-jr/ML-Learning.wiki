@@ -36,11 +36,11 @@ ___Dropout___:
     - Na prática é como retirá-los da rede nessa iteração
 - Busca estimular que cada neurônio aprenda uma característica completa "sozinho", ao invés de co-adaptar, distribuir a representação e depender de seus vizinhos para retornar predições coerentes
 - É uma forma de Regularização de Redes pela inserção de ruído
-- Evita overfitting.
+- Evita [overfitting](../Bias-Variance-Trade-Off.md).
 
 ___Batchnorm___ (normalização em lote):
 - Força os valores a uma distribuição normal (normalização) e depois a uma faixa de valores (estandardização).
-- Evita overfitting.
+- Evita [overfitting](../Bias-Variance-Trade-Off.md).
 
 ___Funções de Ativação___: Popularizadas por CNN's
 - ReLu: Unidade Linear Retificada

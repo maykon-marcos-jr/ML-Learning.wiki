@@ -21,7 +21,7 @@ Por isso, para entradas contínuas, é útil **normalizar**:
     - $\huge x = \frac{x – min}{max – min}$.
     - com _min_ sendo o menor valor encontrado e _max_ o maior
         - Caso novos dados contenham valores menores ou maiores, transforma-os nos limites.
-- Em alguns casos, em geral com redes neurais, até a saída beneficia-se da normalização
+- Em alguns casos, em geral com [redes neurais](Neural-Network.md), até a saída beneficia-se da normalização
 # Padronização
 ---
 Uma outra forma de resolver problemas de escala

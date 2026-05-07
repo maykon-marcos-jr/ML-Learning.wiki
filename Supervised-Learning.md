@@ -22,7 +22,7 @@ $$
 ## Perceptron
 ---
 
-## Redes Neurais e o Algoritmo de [[Backpropagation|Retropropagação]]
+## [Redes Neurais](Neural-Network.md) e o Algoritmo de [[Backpropagation|Retropropagação]]
 ---
 
 ## Métodos de Ensemble
@@ -33,9 +33,6 @@ $$
 Combinam Supervisionado e Não-Supervisionado
 - Usado quando há poucos exemplos rotulados para treinamento
 ## Seleção de Modelos
----
-
-### Bias/Variance
 ---
 
 ### Técnicas de Regularização

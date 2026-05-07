@@ -495,15 +495,15 @@ A posição de uma ilha específica em relação às coordenadas da ilha mãe:
     </div>
 </div>
 
-| Sub-Posição | Coordenada X | Coordenada X |
-| :---------: | :----------: | :----------: |
-|     p0      | $x$          | $y$           |
-|     p1      | $x + 2^{n+1}$ | $y$           |
-|     p2      | $x - 2^n$     | $y + 2^{n+1}$  |
-|     p3      | $x + 2^n$     | $y + 2^{n+1}$  |
-|     p4      | $x - 2^n$     | $y - 2^{n+1}$  |
-|     p5      | $x + 2^n$     | $y - 2^{n+1}$  |
-|     p6      | $x - 2^{n+1}$  | $y$          |
+| Sub-Posição | Coordenada X  | Coordenada X  |
+| :---------: | :-----------: | :-----------: |
+|     p0      |      $x$      |      $y$      |
+|     p1      | $x + 2^{n+1}$ |      $y$      |
+|     p2      |   $x - 2^n$   | $y + 2^{n+1}$ |
+|     p3      |   $x + 2^n$   | $y + 2^{n+1}$ |
+|     p4      |   $x - 2^n$   | $y - 2^{n+1}$ |
+|     p5      |   $x + 2^n$   | $y - 2^{n+1}$ |
+|     p6      | $x - 2^{n+1}$ |      $y$      |
 
 #### Algoritmo
 ---
@@ -526,7 +526,6 @@ Fase 3: Divisão
 2. Diferenças globais:
     1. Variação contínuas de cor e gradientes tênues são detectados e as regiões são divididas em novas regiões
 3. Ponteiros deletados recursivamente
-
 ### RHSEG
 ---
 Segmentação Hierárquica Recursiva, é uma evolução de 3 enfoques:
@@ -719,10 +718,10 @@ __Momentos Invariantes__:
 - $\huge \phi_6 = \begin{align} & (\eta_{20} - \eta_{02}) \cdot [ (\eta_{30} + \eta_{12})^2 - (\eta_{21} + \eta_{03})^2 ] \\ & + \\ & 4\eta_{11}(\eta_{30} + \eta_{12}) \cdot (\eta_{21} + 3\eta_{03}) \end{align}$
 ---
 - $\huge \phi_7 = \begin{align} & (3\eta_{21} - \eta_{30}) \cdot (\eta_{30} + \eta_{12}) \cdot [ (\eta_{30} + \eta_{12})^2 - 3(\eta_{21} + \eta_{03})^2 ] \\ & + \\ & (3\eta_{12} - \eta_{30}) \cdot (\eta_{21} - \eta_{03}) \cdot [ 3(\eta_{30} + \eta_{12})^2 - (\eta_{21} + \eta_{03})^2 ]\end{align}$
-
-#### Invariância
+## Descritores de Gradientes
 ---
-Uma _propriedade_ de um objeto matemático é dita invariante quando não se altera mesmo quando este sofre _transformações_ de _certo_ tipo.
+Invariância
+- Uma _propriedade_ de um objeto matemático é dita invariante quando não se altera mesmo quando este sofre _transformações_ de _certo_ tipo.
 - Tanto a classe do objeto matemático quanto o tipo de transformações podem variar
 
 Tipos de Invariância
@@ -730,12 +729,11 @@ Tipos de Invariância
 - Escala
 - Rotação
 - Afim
-    - Função entre espaços (Euclidianos) afim
+    - Função entre espaços (Euclidianos) afins
     - preserva pontos, linhas, planos e relações de paralelismo
+    - mas não ângulos oblíquos
 - Perspectiva
-## Descritores de Gradientes
----
-
+    - Não preserva relações de paralelismo
 ### HoG
 ---
 Histogram of (Oriented) Gradients
@@ -763,7 +761,7 @@ Algoritmo:
 ### Haar Cascades
 ---
 Usa descritores de máscaras
-- Os descritores geram descrições
+- Os descritores geram descrições (exemplos de treino)
     - Com vários exemplos positivos e negativos
     - Até exemplos artificiais que não estivessem no dataset
 - As descrições permitem construir classificadores
@@ -773,16 +771,26 @@ Usa descritores de máscaras
 
 Descritores de Máscaras:
 - Calculam o limiar através de somas
-- $\large f_i = Sum(r_{i, white}) - Sum(r_{i, black})$.
-- $h_i(x) = \left\{ \begin{array}{ll} & \ \ \ 1 \iff f_i > threshold \\ & -1 \iff f_i < threshold \end{array}\right.$.
+- $\huge f_i = Sum(r_{i, white}) - Sum(r_{i, black})$.
+- $\large h_i(x) = \left\{ \begin{array}{ll} & \ \ \ 1 \iff f_i > threshold \\ & -1 \iff f_i < threshold \end{array}\right.$.
 ## Descritores de Características Compostos
 ---
+Evitam gerar gradientes para toda a imagem
+- Busca por pontos de interesse e gera gradientes só para eles
+- Esses gradientes em regiões de interesse (ROI) chamam-se ___keypoints___.
+    - sempre possuem direção e amplitude
 
+Limitações:
+- Não consegue evitar completamente gradientes pequenos
+- Tendem a conectar objetos similares mesmo que não sejam adjacentes
+    - Variações de iluminação afetam muito se afetar a intensidade relativa de gradientes (isto é, se em uma imagem o objeto é mais claro que o fundo e na outra for mais escuro)
+- Dependendo dos parâmetros também associa elementos não similares
+- Ruim em relações 1 para vários, em que um objeto identificável repete-se em uma imagem alterado.
 ### SIFT
 ---
 Scale-Invariant Feature Transform
 - ___Keypoints___: Representação significativa, compacta, da imagem
-    - Muito usados como índice em Bancos de Dados envolvendo imagens
+    - Muito usados como índice em Bancos de Dados envolvendo imagens, de forma que é possível pesquisar por imagens similares
 - Usada em:
     - Reconstrução 3D
     - Indexação de imagens
@@ -793,34 +801,40 @@ Scale-Invariant Feature Transform
     - Invariância à iluminação, escala, rotação, transformações afins e perspectiva.
         - Para preservar a identificação de estruturas em diferentes escalas, encontra-se o máximo local da função, cuja nova posição permitirá identificar uma escala "nativa", detectável em outras imagens de diferentes escalas
     - robusto à oclusão e desordem na imagem
+    - Funciona gerando descritores para múltiplas escalas e identificando pontos em comum a partir de máximas locais em funções
 - Alta performance:
     - Mesmo objetos pequenos produzem muitos atributos.
     - o custo computacional é baixo, permite tempo real
-
 #### 1. Detectar pontos extremos no espaço da escala
 ---
-Coleção de Gradientes em Espaço Multiescalar.
+Coleção de Gradientes em Espaço Multi-escalar.
 1. LoG: Laplaciana de Gaussiana:
     1. Kernel Gaussiano: $H_\sigma (x, y) = \dfrac{1}{2\pi\sigma^2} e^{\dfrac{x^2 + y^2}{-2\sigma^2}}$.
         1. revolução de: $e^{ \dfrac{x^2 + y^2}{- 2 \sigma^2 } }$.
         2. Ou seja, girar no plano
     2. Laplaciano: $\nabla^2$:
         1. o divergente do gradiente
-        2. em $\Re^2$ é dado pelas somas das derivadas parciais de 2ª ordem
-        3. $\large \nabla^2 f = \dfrac{\partial^2 f}{\partial x^2} + \dfrac{\partial^2 f}{\partial y^2}$.
+            1. em $\Re^2$ é dado pelas somas das derivadas parciais de 2ª ordem
+            2. gera uma função cuja forma 3D inicia como um vale afundando, mas que, próximo ao centro, gera um pico muito maior, perfeito para bordas
+        2. $\large \nabla^2 f = \dfrac{\partial^2 f}{\partial x^2} + \dfrac{\partial^2 f}{\partial y^2}$.
     3. $\huge LoG(x, y) = \dfrac{-1}{\pi\sigma^4} [1 - \dfrac{x^2 + y^2}{2\sigma^2}] e^{\dfrac{x^2 = y^2}{-2\sigma^2}}$.
 2. DoG: Diferença de Gaussianas:
-    1. $\huge \nabla^2 G \approx G(x, y; \sigma_1 - G(x, y; \sigma_2)$.
+    1. $\huge \nabla^2 G \approx G(x, y; \sigma_1) - G(x, y; \sigma_2)$.
+    2. Identifica a relação entre gaussianas aplicadas em diferentes escalas
+        1. Diferentes escalas de gaussianos (sigmas), mas na mesma escala da imagem
+    3. gerando múltiplos filtros cuja diferença contém fatores invariantes
 
 Pirâmide de Lowe:
 1. O espaço de escala é separado em _oitavas_:
     1. a 1ª oitava tem escala $\huge \sigma$, a 2ª escala $\huge 2\sigma$ e assim por diante
-2. Em cada oitava, a imagem é repetidamente convolvida com uma gaussiana, gerando as imagens no espaço de escala
+2. Em cada oitava, a imagem é repetidamente convolvida com uma gaussiana
+    1. gerando as imagens no espaço de escala
 3. As imagens gaussianas adjacentes são subtraídas para gerar DoG's.
     1. Ou seja, a imagem gaussiana i é subtraída da i+1
 4. A cada oitava, mapeia-se para cada pixel da nova imagem a média de 4 pixels no nível anterior
-    1. Um downsampling por fator 2, gerando uma imagem com 1/4 do tamanho
+    1. Um down-sampling por fator 2, gerando uma imagem com 1/4 do tamanho
 5. Depois a imagem central entre as oitavas geradas é dobrada de tamanho para compensar perda de detalhes e o algoritmo reiniciado
+    1. Ressalta características globais da imagem
 #### 2. Localizar _keypoints_.
 ---
 um keypoint é selecionado se for diferente de seus 26 vizinhos
@@ -828,8 +842,8 @@ um keypoint é selecionado se for diferente de seus 26 vizinhos
 2. Usa a máxima local de um _detector de cantos de Harris_
 3. e de um conjunto de _imagens Laplacianas_
 4. keypoints instáveis
-    1. baixo contraste, por isso sensíveis a ruído
-    2. localizam-se em bordas ou cantos
+    1. localizam-se em bordas ou cantos
+    2. baixo contraste, por isso sensíveis a ruído
     3. A limiarização do contraste os reduz bastante
 
 Eliminação de baixo contraste
@@ -842,7 +856,8 @@ Eliminação de baixo contraste
 
 Eliminação de keypoints em bordas ou cantos:
 1. encontrados através da função de curvaturas na vizinhança de todos os keypoints
-    1. um bom keypoint tem apenas 1 pico bem definido
+    1. Detector de Harris
+    2. um bom keypoint tem apenas 1 pico bem definido
 2. Em bordas, uma das curvaturas é bem maior do que a outra
 3. Em cantos, as curvaturas são distintas e grandes para qualquer direção.
 4. A **curvatura** é proporcional aos autovalores ($\large \lambda_{max}, \lambda_{min}$) da matriz Hessiana
@@ -856,13 +871,12 @@ Devem ser invariantes à rotação
 1. Usa gradientes locais para encontrar a rotação
 2. Cria-se um histograma ponderado gaussiano dos gradientes locais na escala do ponto
 3. Atribui-se orientação ao pico do histograma suavizado
-
 #### 4. Gerar um descritor de _keypoints_.
 ---
 Atribui-se aos keypoints
 1. coordenadas (x, y) na imagem
-2. escala (posição na pirâmide DoG)
-3. orientação
+2. escala (posição na pirâmide de Lowe)
+3. orientação do gradiente
 
 Obtém-se
 1. um sistema de coordenadas 2D local e reprodutível
@@ -873,18 +887,19 @@ Ainda não é invariante a _iluminação_ ou _perspectiva_:
     1. ponderados por magnitude e pela janela Gaussiana
         1. $\sigma$ é metade do tamanho da janela
     2. Histogramas e gradientes são interpolados e suavizados
+    3. Histogramas tem 128 características por keypoint
 2. Para mudanças de iluminação afins:
     1. Os ganhos não afetam os gradientes
     2. A normalização eliminará mudanças de contraste
 3. para mudanças de iluminação não-lineares:
     1. A saturação afetará mais a magnitude do que a orientação
-    2. as magnitudes dos gradientes podem ser limiarizadas e renormalizadas.
+    2. as magnitudes dos gradientes podem ser limiarizadas e renormalizadas em algumas variações do SIFT.
 
 Comparação de keypoints:
 - Para algoritmos como kNN, usa-se $L_2$.
 - Descarta-se por um limiar proporcional de $L_2$
     - o valor absoluto tem baixa performance
-    - usa-se o limiar sobre taxa: $\large \dfrac{\text{melhor}}{{\text{2ª melhor}}}$.
+    - usa-se o limiar sobre taxa: $\large \dfrac{\text{melhor}}{{\text{2ª melhor}}}$ para cada keypoint.
 - A maioria dos algoritmos não funciona a menos que os keypoints sejam únicos.
 
 Para cores:
