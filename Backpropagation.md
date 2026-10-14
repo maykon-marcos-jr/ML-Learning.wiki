@@ -46,7 +46,7 @@ Para cada exemplo de treino $X^Z$:
             1. Via de regra um somatório dos valores
         3. o neurônio ___j___ aplica função de ativação ___g___ no resultado do passo anterior
         4. o neurônio ___j___ retorna o resultado do passo anterior como sua saída
-3. Ao final das camadas, calcule o erro do modelo atual e o armazen
+3. Ao final das camadas, calcule o erro do modelo atual e o armazena
     1. Comparando-o o vetor de saída $Y^Z$ com $O^Z$.
 Ao fim do lote de treino:
 4. Compute o [Gradiente](Gradient-Descent.md) de todos os erros de cada entrada em relação a cada peso da camada de saída:
