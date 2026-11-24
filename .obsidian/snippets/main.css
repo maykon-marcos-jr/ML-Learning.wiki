@@ -58,3 +58,25 @@
 .cm-highlight {
     color: var(--text-highlight-fg) !important;
 }
+
+input[type=checkbox] {
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 50%;
+    border: 1px solid var(--text-faint);
+    padding: 0;
+}
+input[type=checkbox]:focus{
+  outline:0;
+}
+input[type=checkbox]:checked {
+    background-color: var(--text-accent-hover);
+    background-color: var(--text-accent-hover);
+    border: 1px solid var(--text-accent-hover);
+    background-position: center;
+    background-size: 70%;
+    background-repeat: no-repeat;
+}
+.markdown-preview-view .task-list-item-checkbox { margin-left:-25px; } 
+.markdown-preview-view .task-list-item { padding-inline-start:25px; }
+

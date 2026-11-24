@@ -1,9 +1,9 @@
 {
   "cssTheme": "",
   "theme": "obsidian",
-  "interfaceFontFamily": "Liberation Mono,UbuntuMono Nerd Font Propo",
-  "textFontFamily": "UbuntuMono Nerd Font,Liberation Mono",
-  "monospaceFontFamily": "UbuntuMono Nerd Font Mono,DejaVu Sans Mono",
+  "interfaceFontFamily": "Adwaita Mono,UbuntuMono Nerd Font Propo,Liberation Mono",
+  "textFontFamily": "Adwaita Mono,UbuntuMono Nerd Font,Liberation Mono",
+  "monospaceFontFamily": "Adwaita Mono,UbuntuMono Nerd Font Mono,DejaVu Sans Mono",
   "accentColor": "#ff0000",
   "enabledCssSnippets": [
     "main"
